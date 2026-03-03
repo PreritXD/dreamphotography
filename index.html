@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Photography by Kaju | Premium Groom Photography Delhi</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --primary-color: #1a1a1a; /* Dark Luxury Black */
+            --accent-color: #c5a059; /* Gold/Bronze for Royal feel */
+            --text-light: #f4f4f4;
+            --text-dark: #333333;
+            --bg-light: #ffffff;
+            --bg-off-white: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent-color); }
+
+        .cta-btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 2px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover { background-color: #e0b86a; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); /* Placeholder Groom Image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .section {
+            padding: 5rem 10%;
+        }
+
+        .about {
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* --- SERVICES --- */
+        .services {
+            background-color: var(--bg-off-white);
+            text-align: center;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border: 1px solid #eee;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: var(--accent-color);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* --- REVIEWS --- */
+        .reviews {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .reviews .section-title { color: var(--text-light); }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 4px;
+            text-align: left;
+        }
+
+        .stars { color: var(--accent-color); margin-bottom: 1rem; }
+        .reviewer { font-weight: bold; margin-top: 1rem; display: block; color: var(--accent-color); }
+
+        /* --- CONTACT & FOOTER --- */
+        .contact {
+            background-color: var(--bg-light);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .contact-info, .contact-map {
+            flex: 1;
+            min-width: 300px;
+            padding: 2rem;
+        }
+
+        .contact-info h3 { margin-bottom: 1.5rem; color: var(--primary-color); }
+        .contact-item { margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: 0;
+        }
+
+        footer {
+            background-color: #111;
+            color: #777;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; } /* Simplified for demo */
+            .logo { flex-grow: 1; text-align: center; }
+            .contact { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Dream Photography<br><span style="font-size:0.8rem; color:white;">by Kaju</span></div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact" class="cta-btn">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Royal Presence. <br>Modern Style.</h1>
+        <p>Premium Groom Photography in North Delhi. Elevate your wedding presence with a personalized experience designed for confidence and elegance.</p>
+        <a href="tel:09811566812" class="cta-btn">Call 098115 66812</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <h2 class="section-title">The Art of Groom Photography</h2>
+        <p>
+            At <strong>Dream Photography by Kaju</strong>, we believe premium groom photography is all about confidence, personality, and royal presence. 
+            Located in the heart of GTB Nagar, we specialize in exclusive groom photography services designed to reflect elegance and attitude.
+        </p>
+        <br>
+        <p>
+            From traditional wedding attire sessions to contemporary editorial concepts, every project is professionally styled with luxury aesthetics and high-end album design.
+        </p>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>Premium Groom Shoots</h3>
+                <p>Exclusive sessions designed to capture your personality. Available across North Delhi including GTB Nagar, Model Town, Rohini, and Civil Lines.</p>
+            </div>
+            <div class="service-card">
+                <h3>Wedding Photography</h3>
+                <p>Comprehensive coverage capturing the essence of your special day with a focus on emotion, lighting, and composition.</p>
+            </div>
+            <div class="service-card">
+                <h3>Luxury Album Design</h3>
+                <p>High-end album design and framing services to ensure your memories are preserved in the highest quality format.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section reviews">
+        <h2 class="section-title">Client Love</h2>
+        <p>Rated 4.9 Stars on Google (591+ Reviews)</p>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Exceeded our expectations! Their professionalism and creativity captured our special moments perfectly. The photos, album, and frame are all stunning."</p>
+                <span class="reviewer">- Neha Arora</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Best wedding photography in delhi NCR. Amazing photography and beautiful edits. Truly marvellous work."</p>
+                <span class="reviewer">- Pradeep Patel & Yashpreet Kaur</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Nice work..good staff..ontime service. My experience is very nyc...My photographs is good Quality."</p>
+                <span class="reviewer">- Verified Client</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="contact-info">
+            <h3>Visit Our Studio</h3>
+            <div class="contact-item">
+                <strong>📍 Address:</strong> 45, Thekedaar Surjeet Singh Marg, Block B, Police Lines, GTB Nagar, Delhi, 110033
+            </div>
+            <div class="contact-item">
+                <strong>📞 Phone:</strong> <a href="tel:09811566812">098115 66812</a>
+            </div>
+            <div class="contact-item">
+                <strong>⏰ Hours:</strong> Open · Closes 9 PM
+            </div>
+            <br>
+            <a href="tel:09811566812" class="cta-btn">Call to Book Consultation</a>
+        </div>
+        <div class="contact-map">
+            <!-- Embedded Google Map -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.666666666666!2d77.20000000000001!3d28.68000000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd3b3b3b3b3b%3A0x0!2s45%2C%20Thekedaar%20Surjeet%20Singh%20Marg%2C%20Block%20B%2C%20Police%20Lines%2C%20GTB%20Nagar%2C%20Delhi%2C%20110033!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+        </div
